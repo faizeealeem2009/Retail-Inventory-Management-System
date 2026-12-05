@@ -1,0 +1,3 @@
+Invoice ID,Date,Time,Customer Name,Product Name,Quantity,Subtotal,Discount,Final Amount
+INV-50670,2026-12-06,02:10:35,Faizee Aleem,Keyboard,15,9000.0,450.0,8550.0
+INV-48090,2026-12-06,02:33:27,Faizee Aleem,Sharpner,10,100.0,0,100.0

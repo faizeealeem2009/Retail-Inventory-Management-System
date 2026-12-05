@@ -1,0 +1,12 @@
+PID,Name,Category,Price,Stock
+101,Mouse,Accessories,700.0,40
+102,Keyboard,Accessories,600.0,45
+103,USB Cable,Accessories,150.0,30
+104,Headphones,Accessories,850.0,35
+105,Mouse Pad,Accessories,120.0,5
+106,Webcam,Accessories,1200.0,15
+107,Charger,Accessories,600.0,35
+108,HDMI Cabel,Accessories,250.0,20
+109,Pen,Stationary,10.0,45
+110,Pencil,Stationary,5.0,55
+111,Eraser,Stationary,10.0,15
