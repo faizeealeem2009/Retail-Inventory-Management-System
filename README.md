@@ -1,63 +1,95 @@
-# Retail Inventory Management
+# Retail Inventory Management System
 
 ## Introduction
 
-A simple python console program for track of products in a small shop by using basic python skills,like tuple,dictionary,set,if,elif,else,functions.
+A Python-based console application for managing retail inventory, products, shopping carts, billing and invoices. This project demonstrates basic Python concepts, Object-Oriented Programming (OOP), CSV file handling and input validation.
 
-## What the program does?
+## Features
 
-The program shows a menu with these options:
+### Product Management
+- Add new products with ID, name, category, price and stock.
+- Display all available products.
+- Search products using Product ID.
+- Update product price, stock and reorder level.
+- Delete products with confirmation.
+- Check low-stock products.
+- View inventory summary, including total products, stock units, inventory value and categories.
 
-1. Add product:-Enter product id,product name,category only in these 3 categories(Accessories,Stationery,Storage),price,stock quantity and reorder level add in products list.
-2. Display product:-View all added products during run file.
-3. Search product:-Find product using its ID.
-4. Update product:-Enter product id and choose option and change only price,stock,reorder level.
-5. Delete product:-Enter product id and confirm yes/no and delete the product.
-6. Low stock product:-Show products whose reorder level greater than stock.
-7. Inventory Summary:-Show Number of total products,total stock units,inventory value in rupees and categories.
-8. Exit:-Close the program.
+### Cart & Billing
+- Add multiple products to the cart.
+- Combine quantities when the same product is added multiple times.
+- Validate product quantity and available stock.
+- Calculate bill subtotal.
+- Apply a 5% discount on bills of Rs. 1,000 or more.
+- Generate invoices with unique IDs.
+- Automatically update product stock after billing.
+- Store product-wise sales and invoice details.
 
-## Requirements
+## Technologies Used
 
-1. Python installed in system.
-2. Terminal or command prompt or visual studio code.
+- Python
+- Object-Oriented Programming (OOP)
+- List, Dictionary, Tuple and Set
+- Functions and Conditional Statements
+- Exception Handling
+- CSV Module
+- OS Module
+- Random Module
+- Datetime Module
+- Time Module
+
+## Input Validation
+
+- Product IDs must be unique.
+- Only Accessories, Stationery and Storage categories are allowed.
+- Product price must be greater than zero.
+- Stock quantity and reorder level cannot be negative.
+- Cart quantity must be valid and cannot exceed available stock.
+- Invalid inputs are handled to prevent unexpected program termination.
+
+## Data Storage
+
+The project uses Python lists and dictionaries to manage product data during execution.
+
+CSV files are used to store inventory and sales information:
+
+- `products.csv` – Stores product details and stock.
+- `sales.csv` – Stores product-wise sales details.
+- `sale_item.csv` – Stores invoice summary.
 
 ## How to Run
 
-1. Save the python program as inventory.py.
-2. Open terminal and type python inventory.py and press enter.
-3. Choose a number from menu and enjoy the program.
+1. Install Python on your system.
+2. Open the project folder in VS Code or Terminal.
+3. Run the Python file:
 
-## Input Rules
+```bash
+python inventory_week2.py
+```
 
-1. Product id should be different for each product.
-2. Category only in these 3 categories(Accessories,Stationery,Storage).
-3. Price must be greater than zero.
-4. Stock quantity and reorder level should not be negative.
-5. When deleting a product,type yes to confirm for delete or another response to cancel.
-
-## How data is store?
-
-Product are kept in a python list.Each product is stored as dictionary containing its id,name,category,price,stock and reorder level.The allowed categories are kept in a tuple,and the inventory summary uses a set to collect distinct categories.
-
-The data is stored in memory only.Products are not save in file or database,so the list becomes empty when program is closed.
+4. Follow the menu options to manage inventory and billing.
 
 ## Test Cases
 
-- [x] Duplicate Product ID is rejected.
-- [x] Negative price, stock or reorder level is rejected.
-- [x] Non-numeric entries do not terminate the program.
-- [x] Missing ID returns a clear not-found message.
-- [x] Summary equals manually calculated sample totals.
-- [x] No products displays an informative empty-state message.
+- Add products with valid details.
+- Check duplicate Product IDs.
+- Test invalid price and stock values.
+- Search for existing and missing products.
+- Update and delete products.
+- Check low-stock products and inventory summary.
+- Add the same product multiple times to the cart.
+- Test insufficient stock validation.
+- Check discount below and above Rs. 1,000.
+- Verify stock deduction after invoice generation.
 
-## Limitations
+## Project Files
 
-1. The program does not keep product data after it is closed.
-2. It expects numeric input for menu choices,IDs,prices and quantities.Entering text in these fields can cause an input error.
-3. Product names are not currently checked for blank input.
-4. The program starts with an empty inventory,so products need to be entered manually before testing the reports.
+- `inventory.py` – Basic inventory management program.
+- `inventory_week2.py` – Inventory management and invoice system.
+- `products.csv` – Product records.
+- `sales.csv` – Sales records.
+- `sale_item.csv` – Invoice records.
 
-## Project file
+## Conclusion
 
-- `inventory.py` --the main python program.
+This project demonstrates the practical use of Python programming concepts, OOP, exception handling and CSV file handling to build a simple retail inventory and billing system.
