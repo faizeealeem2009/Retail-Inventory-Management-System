@@ -1,4 +1,5 @@
 import mysql.connector
+import csv
 from datetime import datetime
 
 try:
@@ -107,6 +108,7 @@ else:
         mycursor.execute(query,(pid,pname,category,price,stock,reorder))
         conn.commit()
         print("Product Added!")
+        auto_export_reports()
 
     def display_products():
         mycursor.execute("SELECT * FROM products")
@@ -142,6 +144,7 @@ else:
 
         if mycursor.rowcount>0:
             print("Product Updated!")
+            auto_export_reports()
         else:
             print("Product Not Found!")
 
@@ -150,7 +153,7 @@ else:
 
         mycursor.execute(
             "SELECT * FROM sale_items WHERE product_id=%s",(pid,))
-        
+
         if mycursor.fetchone():
             print("Product Used In Sales. Cannot Delete!")
         else:
@@ -160,6 +163,7 @@ else:
 
             if mycursor.rowcount>0:
                 print("Product Deleted!")
+                auto_export_reports()
             else:
                 print("Product Not Found!")
 
@@ -296,6 +300,7 @@ else:
                 item_id+=1
 
             conn.commit()
+            auto_export_reports()
 
             print("\n------ INVOICE ------")
             print("Invoice ID:",sale_id)
@@ -349,6 +354,77 @@ else:
                 print("-----------------------------")
         else:
             print("No Low Stock Products!")
+
+    def export_inventory_report():
+        try:
+            mycursor.execute("""
+                SELECT product_id, product_name, category, price, stock, reorder_level
+                FROM products
+                ORDER BY product_id
+            """)
+            rows = mycursor.fetchall()
+
+            output_file = "inventory_report.csv"
+            with open(output_file, "w", newline="", encoding="utf-8-sig") as file:
+                writer = csv.writer(file)
+                writer.writerow([
+                    "Product ID", "Name", "Category", "Price",
+                    "Stock", "Reorder Level"
+                ])
+                for row in rows:
+                    writer.writerow([
+                        row[0], row[1], row[2],
+                        f"{float(row[3]):.2f}", row[4], row[5]
+                    ])
+
+            print(f"Inventory report exported successfully: {output_file}")
+            print(f"Records exported: {len(rows)}")
+        except Exception as e:
+            print("Inventory CSV export failed:", e)
+
+    def export_sales_report():
+        try:
+            mycursor.execute("""
+                SELECT
+                    s.sale_id,
+                    s.sale_date,
+                    s.customer_name,
+                    p.product_name,
+                    si.quantity,
+                    si.unit_price,
+                    si.total AS subtotal,
+                    s.discount,
+                    s.total AS final_amount
+                FROM sales AS s
+                INNER JOIN sale_items AS si ON si.sale_id = s.sale_id
+                INNER JOIN products AS p ON p.product_id = si.product_id
+                ORDER BY s.sale_id, si.item_id
+            """)
+            rows=mycursor.fetchall()
+
+            output_file="sales_report.csv"
+            with open(output_file, "w",newline="",encoding="utf-8-sig") as file:
+                writer=csv.writer(file)
+                writer.writerow([
+                    "Invoice ID","Date","Customer","Product",
+                    "Quantity","Unit Price","Subtotal",
+                    "Discount","Final Amount"])
+                
+                for row in rows:
+                    writer.writerow([
+                        row[0], row[1], row[2], row[3], row[4],
+                        f"{float(row[5]):.2f}", f"{float(row[6]):.2f}",
+                        f"{float(row[7]):.2f}", f"{float(row[8]):.2f}"])
+                    
+            print(f"Sales report exported successfully: {output_file}")
+            print(f"Records exported: {len(rows)}")
+        except Exception as e:
+            print("Sales CSV export failed:",e)
+
+    def auto_export_reports():
+        export_inventory_report()
+        export_sales_report()
+    auto_export_reports()
 
     while True:
         print("=========MENU=========")
