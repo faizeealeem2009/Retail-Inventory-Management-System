@@ -1,0 +1,15 @@
+Product ID,Product Name,Category,Price,Stock,Reorder Level
+101,Mouse,Accessories,700,10,3
+102,Keyboard,Accessories,800,60,5
+103,USB Cable,Accessories,150,95,5
+104,Eraser,Stationary,5,4,5
+105,Charger,Accessories,500,3,5
+106,Pen,Stationary,10,100,10
+107,128GB Memory Card,Storage,800,29,5
+108,Notebook,Stationary,50,100,5
+109,Permenant Marker,Stationary,20,41,5
+110,256GB SSD,Storage,1800,30,5
+111,Speaker,Accessories,1000,60,5
+112,32GB Pendrive,Storage,450,30,5
+113,Sharpner,Stationary,15,45,5
+114,Scale,Stationary,10,45,5
